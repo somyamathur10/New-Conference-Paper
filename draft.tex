@@ -1,0 +1,635 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\renewcommand{\IEEEkeywordsname}{Keywords used}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{tabularx} % Required for the tabularx environment
+\usepackage{booktabs} % Required for \toprule, \midrule, \bottomrule
+\usepackage{array}    % Required for the >{\bfseries} column formatting
+\usepackage{xcolor}
+\usepackage{enumitem} % Added to support [leftmargin=1.3cm] in lists
+\usepackage{float}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Define \projectzip to prevent compilation errors
+\newcommand{\projectzip}{\texttt{[ProjectArchive.zip]}} 
+
+\begin{document}
+
+\title{Conference Paper Title*\\
+{\footnotesize \textsuperscript{*}Note: Sub-titles are not captured in Xplore and
+should not be used}
+\thanks{Thapar Institute of Engineering \& Technology, Patiala, Punjab, India}
+}
+
+\author{
+    \begin{tabular}{c@{\hspace{4em}}c}
+        Suneet Sachan\textsuperscript{1} & Somya Mathur\textsuperscript{1} \\
+        \texttt{ssachan\_be21@thapar.edu} & \texttt{smathur1\_be21@thapar.edu}
+    \end{tabular} \\[1.5ex]
+    \begin{tabular}{c@{\hspace{2em}}c@{\hspace{2em}}c}
+        Navya Sangal\textsuperscript{1} & Vatsal Arora\textsuperscript{1} & Harsh Goel\textsuperscript{1} \\
+        \texttt{nsangal\_be21@thapar.edu} & \texttt{varora\_be21@thapar.edu} & \texttt{hgoel\_be21@thapar.edu}
+    \end{tabular} \\[1.5ex]
+    \begin{tabular}{c}
+        Dr. Mandeep Kaur Bajwa\textsuperscript{1} \\
+        \texttt{mandeep.bajwa@thapar.edu}
+    \end{tabular} \\[3ex]
+    \begin{tabular}{c}
+        \textsuperscript{1}Thapar Institute of Engineering \& Technology, Patiala, Punjab-147004 India \\
+        \texttt{mandeep.bajwa@thapar.edu}
+    \end{tabular}
+}
+
+\maketitle
+
+\begin{abstract}
+The tourism industry is growing rapidly, but modern travelers increasingly expect personalized, context-aware, and practical travel suggestions. Existing tourism recommendation systems often depend on static information and do not adapt well to user preferences or changing environmental conditions. To address these limitations, this paper presents DestiEase, a multi-criteria tourism recommender system that combines Artificial Intelligence (AI) and Machine Learning (ML) for destination recommendation and suitability prediction. The system integrates textual destination data with environmental attributes such as weather, traffic, terrain, budget, and seasonal conditions. The recommendation module uses TF-IDF vectorization and cosine similarity to identify destinations that match a user's interests, while the prediction module evaluates environmental suitability using supervised learning models. The workflow incorporates data preprocessing, feature extraction, model training, and ranking in a structured pipeline. The proposed approach enables budget-aware and topography-aware recommendations and provides a flexible framework for travel planning.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Recommender System, Machine Learning, Tourism, Artificial Intelligence, Predictive Modelling.
+\end{IEEEkeywords}
+
+\section{Introduction}
+There has always been a fine line between enthusiasm and difficulty when organizing a trip \cite{filieri2021}. Planning a vacation used to be tedious since people had to manually go through large amounts of information to find places to visit, things to do, and places to stay that matched their needs. Despite the proliferation of digital tools and platforms, many solutions remain too rigid to match the ever-changing needs of contemporary tourists. Disruptions to plans are common due to unpredictable weather, shifting traffic patterns, and changing travel trends.
+
+In order to tackle these challenges, the tourism industry is embracing emerging technologies like the internet of things (IoT), social media, cloud computing, big data, and augmented reality. These solutions greatly improve the competitiveness metrics of travel destinations \cite{filieri2021}. AI-powered recommendation systems stand out among the many novel and practical approaches to catering to specific visitors \cite{filieri2021,kroesen2020}. Most tourism recommendation systems nowadays employ machine learning to build models from large amounts of historical data \cite{filieri2021,liu2020}. Collaborative recommender systems make intensive use of machine learning to assess user-item data matrices and provide tailored recommendations \cite{zong2019,lim2019}. This method, however, is impractical in less-visited or uncharted locations because of the lack of site-specific historical data.
+
+To circumvent these restrictions, DestiEase uses AI and ML to forecast user preferences and provide personalized destination recommendations. The platform does not just rely on static information or historical data; instead, it actively incorporates live updates on factors that can significantly impact a traveller's experience. This includes real-time traffic patterns, allowing the system to anticipate potential congestion points and suggest optimal travel times and alternative routes. Weather forecasts are also seamlessly integrated, ensuring that activities and itineraries are weather-appropriate, thus enhancing both comfort and safety for travellers. By incorporating new data into its decision-making process, the platform provides customized and practical suggestions. Adapting to user needs, DestiEase offers budget-conscious, topography-aware ideas that help users make informed choices and improve travel planning.
+
+DestiEase's recommendation engine uses content-based filtering, harnessing textual data from city descriptions to forecast and propose related locations to users. This technique analyzes city-level variables to provide customized recommendations based on individual tastes. This article presents the DestiEase framework and its prediction algorithms. By analyzing its impact on the travel sector, this research highlights the platform's ability to support intelligent travel planning.
+
+\subsection{Contribution}
+The main objective of this research is to develop an intelligent and adaptive tourism recommendation platform that combines recommendation systems and predictive analytics to improve trip planning experiences. The proposed DestiEase framework integrates user preferences, weather conditions, traffic information, and seasonal travel trends to generate personalized destination recommendations. The major contributions of this work are as follows:
+
+\begin{itemize}
+\item Development of a dynamic recommendation system using TF-IDF vectorization and cosine similarity for personalized city recommendations.
+\item Integration of environmental prediction models for analysing weather, traffic, and seasonal conditions.
+\item Implementation of an interactive travel planning workflow that adapts according to user preferences and real-time conditions.
+\item Design of a user-friendly travel assistance platform capable of generating customized travel itineraries.
+\end{itemize}
+
+
+\section{Related Work}
+
+The role of AI in the tourism sector has grown significantly over the past few years. Start-ups across the world have adopted AI to enhance user experiences through personalized pricing, product bundling, and tailored travel recommendations \cite{filieri2021}. These AI applications have proven to be effective in streamlining the travel experience by analysing user data and optimizing recommendations. However, current AI applications in tourism face limitations in integrating non-technical factors such as sociological and legal aspects \cite{valeri2023}.
+
+One key area where AI has been successfully applied is in traffic flow prediction. Dynamic multi-graph neural networks have been developed to forecast traffic patterns by incorporating real-time data such as traffic accidents \cite{ye2023}. These models help optimize travel routes and reduce congestion, but they often rely heavily on static data, limiting their adaptability to unpredictable events such as sudden traffic jams \cite{petelin2023}. In tourism, personalized recommendations based on traveller preferences have also seen progress, with models like seasonal topic analysis studying tourist attraction preferences depending on the season \cite{huang2018}.
+
+ML-based models have been used to predict traveller behaviour, particularly in selecting travel modes and departure times \cite{golshani2018}. While these systems have outperformed traditional methods in many cases, their black-box nature makes them hard for users to understand, creating a lack of transparency. Real-time feedback mechanisms and social media analysis tools have become essential components of travel platforms like TripAdvisor, where user reviews are analysed to provide better customer support \cite{fardous2019}. These tools allow agencies to address traveller concerns in real time, improving overall service quality \cite{fardous2021}. However, most of these systems are focused on static data and fail to dynamically adjust to real-time inputs from travellers or environmental conditions.
+
+Despite these advancements, several gaps remain in the current landscape of AI-driven travel solutions. Existing systems generally do not integrate real-time data to dynamically adjust itineraries, leading to suboptimal travel plans \cite{huang2018}. Additionally, most travel platforms struggle to explain how recommendations are generated, leading to user distrust of AI systems \cite{ahmad2018}.
+
+
+\section{Proposed Workflow}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{media/methodology_diagram.png}
+\caption{Proposed methodology framework of DestiEase}
+\label{fig:workflow}
+\end{figure}
+
+Figure \ref{fig:workflow} illustrates the overall methodology followed in the DestiEase system. The workflow begins with user input, where travellers provide destination preferences such as weather conditions, terrain, budget, and travel interests. The collected information undergoes preprocessing to clean and organize the dataset. The processed dataset is then divided into two major modules: the recommendation module and the prediction module. The recommendation module uses TF-IDF vectorization and cosine similarity to identify destinations with similar features and generate personalized recommendations. Simultaneously, the prediction module analyses weather conditions, traffic patterns, and seasonal trends using predictive models. The outputs from both modules are aggregated to create a final personalized list of suitable travel destinations for the user.
+
+\subsection{Data Collection}
+
+The proposed system uses two datasets: \texttt{City.csv} and \texttt{indian\_cities\_50\_data.csv}. The \texttt{City.csv} dataset contains textual and descriptive information about cities and tourist destinations, while the second dataset contains environmental and predictive parameters. Similar to the reference paper's layered structure, the data used by DestiEase is organized into distinct processing streams so that textual recommendation features and environmental prediction features can be handled separately before integration. The gathered records are then cleaned, normalized, and transformed before model training.
+
+The major attributes used in the project are:
+
+\begin{itemize}
+\item City Name
+\item Description of tourist destination
+\item Ratings and reviews
+\item Weather conditions
+\item Traffic level
+\item Seasonal trends
+\item Terrain information
+\item Budget preferences
+\item Tourist popularity
+\end{itemize}
+
+\subsection{Data Preprocessing}
+
+The preprocessing stage prepares raw travel and destination records for recommendation and prediction. The process is designed to remove noise, normalize attributes, and create useful features that improve model quality. This stage is analogous to the fog-layer preprocessing in the reference paper, where raw data is cleaned before model execution.
+
+Let the raw dataset be denoted by
+\begin{equation}
+X_{raw} = \{x_1, x_2, \ldots, x_n\}
+\end{equation}
+
+The processed dataset is represented as
+\begin{equation}
+X_{proc} = \mathcal{P}(X_{raw})
+\end{equation}
+where $\mathcal{P}$ denotes the preprocessing pipeline.
+
+The preprocessing pipeline contains the following steps:
+
+\begin{enumerate}[leftmargin=1.3cm]
+\item Handle missing values in textual and numerical fields.
+\item Clean text by converting to lowercase, removing punctuation, and filtering stop words.
+\item Merge related text fields into a single document representation.
+\item Normalize numerical values using scaling.
+\item Apply feature engineering to generate additional informative attributes.
+\item Select the most useful features for downstream training.
+\end{enumerate}
+
+\subsubsection{Missing Value Handling}
+
+If any feature value is missing, it is replaced using neighborhood-based estimation. For a record $x_i$ with missing entries, the $k$ nearest records are found, and the missing value is imputed as
+\begin{equation}
+\bar{x}_i = \frac{1}{k}\sum_{j \in N(i)} x_j
+\end{equation}
+where $N(i)$ is the set of $k$ nearest neighbors of point $i$.
+
+\subsubsection{Text Cleaning and Normalization}
+
+For the recommendation module, each city description is transformed into a clean textual form:
+\begin{equation}
+D_i^{clean} = \mathcal{C}(D_i)
+\end{equation}
+where $\mathcal{C}$ applies lowercasing, punctuation removal, token filtering, and stop-word removal.
+
+The cleaned text is then combined into a single document:
+\begin{equation}
+T_i = \{name_i, desc_i, tags_i, category_i\}
+\end{equation}
+
+\subsubsection{Standardization}
+
+For numerical features such as weather index, traffic index, budget score, and popularity score, standardization is applied:
+\begin{equation}
+z = \frac{x - \mu}{\sigma}
+\end{equation}
+where $\mu$ is the mean and $\sigma$ is the standard deviation.
+
+\subsubsection{Power Transformation}
+
+Some attributes may be skewed and require a power transformation. The Yeo--Johnson transformation is used to normalize such values:
+\begin{equation}
+\phi(t,\lambda)=
+\begin{cases}
+\frac{(t+1)^\lambda - 1}{\lambda}, & t \ge 0,\ \lambda \neq 0 \\
+\log(t+1), & t \ge 0,\ \lambda = 0 \\
+-\frac{(1-t)^{2-\lambda} - 1}{2-\lambda}, & t < 0,\ \lambda \neq 2 \\
+-\log(1-t), & t < 0,\ \lambda = 2
+\end{cases}
+\end{equation}
+
+\subsubsection{Feature Selection}
+
+To retain only the most useful attributes, mutual information is used:
+\begin{equation}
+MI(X_j;Y) = \sum_{x,y} p(x,y)\log\left(\frac{p(x,y)}{p(x)p(y)}\right)
+\end{equation}
+
+The selected feature set is
+\begin{equation}
+F^* = \arg\max_{F \subseteq \mathcal{F}} \sum_{j \in F} MI(X_j;Y)
+\end{equation}
+
+\subsubsection{Algorithmic Workflow}
+
+The overall preprocessing pipeline is given below in the same stepwise style as the reference paper.
+
+\begin{enumerate}[leftmargin=1.3cm]
+\item Input raw destination and travel records $X_{raw}$.
+\item Impute missing values using KNN-based neighborhood estimation.
+\item Clean and merge textual fields into a single document representation.
+\item Standardize numerical fields to zero mean and unit variance.
+\item Apply power transformation to reduce skewness.
+\item Extract informative features using mutual information.
+\item Return the processed dataset $X_{proc}$ for downstream modules.
+\end{enumerate}
+
+\begin{equation}
+X_{proc} = \mathcal{S}(\mathcal{T}(\mathcal{N}(\mathcal{C}(\mathcal{I}(X_{raw})))))
+\end{equation}
+where $\mathcal{I}$ is imputation, $\mathcal{C}$ is cleaning, $\mathcal{N}$ is normalization, $\mathcal{T}$ is transformation, and $\mathcal{S}$ is selection.
+
+\subsubsection*{Algorithm 1: Data Preprocessing}
+\begin{enumerate}[leftmargin=1.3cm]
+\item \textbf{Require:} Raw city and environmental data $X_{raw}$
+\item \textbf{Ensure:} Processed data $X_{proc}$
+\item Step 1: Impute missing values using KNN-based estimation
+\item Step 2: Clean textual fields and merge them into one document
+\item Step 3: Standardize numerical features
+\item Step 4: Apply Yeo--Johnson transformation
+\item Step 5: Select the most informative features
+\item Step 6: Return $X_{proc}$
+\end{enumerate}
+
+\subsection{Algorithmic Workflow}
+
+Let the user preference vector be denoted by
+\begin{equation}
+\mathbf{U} = [u_1, u_2, u_3, u_4, u_5]
+\end{equation}
+where $u_1$ represents budget, $u_2$ weather preference, $u_3$ terrain preference, $u_4$ traffic preference, and $u_5$ travel interest.
+
+Let the destination feature vector be represented as
+\begin{equation}
+\mathbf{D}_i = [d_{i1}, d_{i2}, d_{i3}, d_{i4}, d_{i5}]
+\end{equation}
+
+The overall system follows the following algorithmic steps:
+
+\begin{enumerate}[leftmargin=1.3cm]
+\item Input the user preference vector $\mathbf{U}$.
+\item Collect destination records $\{ \mathbf{D}_1, \mathbf{D}_2, \ldots, \mathbf{D}_n \}$ from the dataset.
+\item Apply preprocessing to remove missing entries and normalize text and numerical attributes.
+\item Convert each destination description into a TF-IDF vector.
+\item Compute similarity between the user query and all destination vectors using cosine similarity.
+\item Predict environmental suitability using the trained machine learning model.
+\item Compute a final suitability score for each destination.
+\item Rank destinations in descending order of the final score.
+\item Return the top-$k$ destinations as the final recommendation list.
+\end{enumerate}
+
+The preprocessing operation can be represented as
+\begin{equation}
+X_i^{clean} = \mathcal{P}(X_i)
+\end{equation}
+where $\mathcal{P}$ denotes the preprocessing function and $X_i$ is the raw input record.
+
+The final recommendation score for destination $i$ is computed as
+\begin{equation}
+Score_i = \alpha S_i + \beta E_i + \gamma B_i + \delta T_i
+\end{equation}
+where $S_i$ is similarity score, $E_i$ is environmental suitability, $B_i$ is budget compatibility, and $T_i$ is traffic and seasonal suitability, with
+\begin{equation}
+\alpha + \beta + \gamma + \delta = 1
+\end{equation}
+
+The destination with the highest score is selected as the best match for the user.
+
+\subsection{Dynamic City Recommendation System}
+
+This module utilizes textual data from the \texttt{City.csv} dataset to provide accurate and context-sensitive travel recommendations. It incorporates preprocessing, feature extraction, and similarity analysis to prioritize cities based on user preferences.
+
+\subsubsection{TF-IDF Vectorization}
+
+TF-IDF (Term Frequency--Inverse Document Frequency) is used to convert textual descriptions of cities into numerical feature vectors. It measures the importance of a word in a document relative to the complete dataset.
+
+\begin{equation}
+TFIDF(t,d,D)=TF(t,d)\times IDF(t,D)
+\end{equation}
+
+where:
+
+\begin{equation}
+TF(t,d)=\frac{\text{Number of occurrences of term } t \text{ in document } d}{\text{Total number of terms in document } d}
+\end{equation}
+
+\begin{equation}
+IDF(t,D)=\log \left(\frac{N}{1+df(t)}\right)
+\end{equation}
+
+Here:
+\begin{itemize}
+\item $t$ represents the term
+\item $d$ represents a document
+\item $D$ represents the complete dataset
+\item $N$ is the total number of documents
+\item $df(t)$ is the number of documents containing term $t$
+\end{itemize}
+
+After vectorization, cosine similarity is applied to compute similarity between city feature vectors.
+
+\begin{equation}
+\text{Cosine Similarity}(A,B)=\frac{A \cdot B}{\|A\|\|B\|}
+\end{equation}
+
+where $A$ and $B$ represent the TF-IDF vectors of two cities.
+
+\subsubsection{Workflow of Recommendation System}
+
+The recommendation module uses content-based filtering to identify destinations similar to the user-selected city. Let the text description of a city be denoted by $d_i$. Each description is transformed into a TF-IDF vector.
+
+\begin{enumerate}[leftmargin=1.3cm]
+\item Load the city dataset and extract textual features such as city name, description, tags, and category.
+\item Merge all textual fields into a single document representation:
+\begin{equation}
+D_i = \{name_i, desc_i, tag_i, category_i\}
+\end{equation}
+\item Clean the text by converting it to lowercase, removing punctuation, and eliminating stop words.
+\item Convert each cleaned document into a TF-IDF vector:
+\begin{equation}
+\mathbf{v}_i = \text{TF-IDF}(D_i)
+\end{equation}
+\item Compute similarity between the selected destination vector $\mathbf{v}_q$ and all other destination vectors $\mathbf{v}_i$:
+\begin{equation}
+sim(q,i)=\frac{\mathbf{v}_q \cdot \mathbf{v}_i}{\|\mathbf{v}_q\| \|\mathbf{v}_i\|}
+\end{equation}
+\item Rank all destinations in descending order of similarity:
+\begin{equation}
+Rank(D_i) = \arg \max_{i} \big(sim(q,i)\big)
+\end{equation}
+\item Select the top-$k$ destinations with maximum similarity scores.
+\item Display the ranked recommendations along with ratings and short descriptions.
+\end{enumerate}
+
+The TF-IDF value for term $t$ in document $d$ is given by
+\begin{equation}
+TFIDF(t,d) = TF(t,d) \times IDF(t)
+\end{equation}
+
+where
+\begin{equation}
+TF(t,d) = \frac{f_{t,d}}{\sum_j f_{j,d}}
+\end{equation}
+and
+\begin{equation}
+IDF(t) = \log \left( \frac{N}{1 + df(t)} \right)
+\end{equation}
+
+Here, $f_{t,d}$ is the frequency of term $t$ in document $d$, $N$ is the total number of documents, and $df(t)$ is the number of documents containing term $t$.
+
+% The implementation details for this module are aligned with the project archive \projectzip.
+
+\subsection{Environmental Prediction Model}
+
+This component predicts key environmental factors, including traffic and weather conditions, using the \texttt{indian\_cities\_50\_data.csv} dataset. Multiple machine learning models were tested including Support Vector Machine (SVM), Decision Tree, K-Nearest Neighbour (KNN), Linear Regression, and Random Forest. After performance evaluation, Random Forest achieved the best accuracy and stability for prediction tasks.
+
+The prediction model uses Linear Regression for analysing trends and Random Forest for final prediction and ranking.
+
+\begin{equation}
+Y=\beta_0+\beta_1X+\epsilon
+\end{equation}
+
+where:
+\begin{itemize}
+\item $Y$ represents the predicted output
+\item $X$ represents the input feature
+\item $\beta_0$ represents the intercept
+\item $\beta_1$ represents the regression coefficient
+\item $\epsilon$ represents the error term
+\end{itemize}
+
+\subsubsection{Models Tested and Used}
+
+\begin{itemize}
+\item Support Vector Machine (SVM)
+\item Decision Trees
+\item K-Nearest Neighbors (KNN)
+\item Linear Regression
+\item Random Forest
+\end{itemize}
+
+\subsubsection{Workflow of Prediction System}
+
+The prediction module is designed to estimate destination suitability based on weather, traffic, terrain, and seasonal factors. Let the input feature set be represented as
+\begin{equation}
+\mathbf{X} = [x_1, x_2, x_3, x_4, \ldots, x_m]
+\end{equation}
+where each $x_j$ denotes one environmental or travel-related attribute.
+
+\begin{enumerate}[leftmargin=1.3cm]
+\item Load the environmental dataset from \texttt{indian\_cities\_50\_data.csv}.
+\item Extract the relevant features:
+\begin{equation}
+\mathbf{X} = \{weather, traffic, terrain, season, budget\}
+\end{equation}
+\item Encode categorical values and scale numerical values if required.
+\item Split the dataset into training and testing sets:
+\begin{equation}
+\mathcal{D} = \mathcal{D}_{train} \cup \mathcal{D}_{test}
+\end{equation}
+\item Train candidate models such as SVM, Decision Tree, KNN, Linear Regression, and Random Forest.
+\item Evaluate the models and select the best-performing predictor.
+\item Predict the suitability value for each destination using the selected model.
+\item Rank destinations using the predicted score.
+\end{enumerate}
+
+For Linear Regression, the prediction is expressed as
+\begin{equation}
+\hat{y} = \beta_0 + \sum_{j=1}^{m} \beta_j x_j
+\end{equation}
+
+For Random Forest, the final prediction is obtained by averaging the outputs of $N$ decision trees:
+\begin{equation}
+\hat{y} = \frac{1}{N}\sum_{k=1}^{N} f_k(\mathbf{X})
+\end{equation}
+where $f_k(\mathbf{X})$ is the prediction of the $k^{th}$ tree.
+
+The final suitability score is then used to select the most appropriate destinations:
+\begin{equation}
+S_i = \lambda_1 W_i + \lambda_2 Tr_i + \lambda_3 Ter_i + \lambda_4 Se_i
+\end{equation}
+where $W_i$ is weather suitability, $Tr_i$ is traffic suitability, $Ter_i$ is terrain compatibility, and $Se_i$ is seasonal suitability, with
+\begin{equation}
+\lambda_1 + \lambda_2 + \lambda_3 + \lambda_4 = 1
+\end{equation}
+
+The destination with the highest predicted score is returned as the best travel option.
+
+% The prediction module is implemented in line with the project archive \projectzip.
+
+\subsection{Hyperparameter Tuning and Evaluation}
+
+The random forest model is optimized using randomized search and stratified cross-validation. This follows the same style used in the reference paper, where the best model is selected through repeated validation over the training folds.
+
+Let the hyperparameter set be
+\begin{equation}
+\Theta = (\theta_1, \theta_2, \theta_3, \theta_4, \theta_5)
+\end{equation}
+where
+\begin{itemize}
+\item $\theta_1$ = number of estimators
+\item $\theta_2$ = maximum tree depth
+\item $\theta_3$ = minimum samples split
+\item $\theta_4$ = maximum features
+\item $\theta_5$ = class weight
+\end{itemize}
+
+The best hyperparameter set is selected as
+\begin{equation}
+\Theta^* = \arg\max_{\Theta} CV\_Score(X_{train}, y_{train}, \Theta)
+\end{equation}
+
+where $CV\_Score$ denotes the mean validation score across all folds.
+
+\subsubsection*{Algorithm 2: Random Forest Hyperparameter Tuning and Evaluation}
+\begin{enumerate}[leftmargin=1.3cm]
+\item \textbf{Require:} Preprocessed features $X_{train}$, labels $y_{train}$
+\item \textbf{Ensure:} Best trained model and ranked predictions
+\item Step 1: Define the hyperparameter grid
+\item Step 2: Initialize StratifiedKFold for cross-validation
+\item Step 3: Perform randomized search using RandomizedSearchCV
+\item Step 4: Fit the best estimator on the complete training data
+\item Step 5: Evaluate the model on the validation set
+\item Step 6: Return the optimized prediction model
+\end{enumerate}
+
+The cross-validation score can be represented as
+\begin{equation}
+CV\_Score = \frac{1}{K}\sum_{k=1}^{K} score\big(f_{\Theta}(D_{tr}^{k}), D_{val}^{k}\big)
+\end{equation}
+
+where $K$ is the number of folds, $D_{tr}^{k}$ is the training split, and $D_{val}^{k}$ is the validation split.
+
+\section{Implementation}
+
+\subsection{Activity Diagram}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{activity_diagram.png}
+\caption{Activity diagram of DestiEase}
+\label{fig:activity}
+\end{figure}
+
+The activity diagram shown in Figure \ref{fig:activity} represents the interaction flow of the DestiEase platform. The process begins when the user opens the application and enters preferences such as weather, terrain, budget, traffic conditions, and number of travellers. Based on these inputs, the system generates travel suggestions including tourist attractions, restaurants, accommodation, and travel options. Users can either accept the generated plan, proceed with booking, or request alternative recommendations. If the user does not provide sufficient preferences, the chatbot module is activated to automatically generate travel packages and itineraries.
+
+All features of the recommendation and prediction systems were thoroughly validated, and each performed as expected. The data loading process was tested to ensure that the datasets were loaded without errors. Missing value handling was effective, with placeholders correctly filling any gaps in the data for both systems.
+
+The TF-IDF vectorization accurately generated feature vectors for all city descriptions, forming the basis for similarity computations in the recommendation system. The cosine similarity calculation worked as intended, producing meaningful similarity scores between cities. Recommendations generated for user-selected cities were relevant and correctly ranked.
+
+In the prediction system, environmental features such as traffic levels, weather patterns, and seasonal trends were extracted and analyzed accurately. The prediction model successfully evaluated user preferences and provided ranked destinations based on suitability factors. Predictions were validated to align with expected trends.
+
+\subsection{Recommendation Model}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{rec_graph.png}
+\caption{Recommendation model performance analysis}
+\label{fig:cosine_results}
+\end{figure}
+
+\subsection{Prediction Model}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{pred_graph.png}
+\caption{Prediction model performance analysis}
+\label{fig:rf}
+\end{figure}
+
+\subsection{Comparative Analysis}
+\subsubsection{Recommendation Model}
+The following table outlines the advantages, disadvantages, and overall suitability of various algorithms considered for the recommendation module.
+
+\begin{table}[H]
+\centering
+\caption{Recommendation algorithm comparison}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.18\linewidth} X X X}
+\toprule
+Algorithm & Advantages & Disadvantages & Suitability for DestiEase \\
+\midrule
+K-Means Clustering & Simple and scalable. Works well with numerical data. & Requires predefined K. Not effective for high-dimensional textual data. Less personalized results. & Less suitable for recommending cities based on detailed descriptions and numerical attributes. \\
+Hierarchical Clustering & Builds a dendrogram for visualization. No need to predefine the number of clusters. & Computationally expensive. Less scalable with large datasets. Not ideal for real-time recommendations. & Less effective for generating personalized recommendations. \\
+Cosine Similarity & Directly measures similarity based on descriptions. Flexible and personalized. & Can be sensitive to noisy data if not properly preprocessed. & Best suited for DestiEase because it allows precise and relevant recommendations. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Prediction Model}
+Similarly, the table below compares the algorithms evaluated for the predictive environmental modeling tasks.
+
+\begin{table}[H]
+\centering
+\caption{Prediction algorithm comparison}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.16\linewidth} X X X}
+\toprule
+Algorithm & Advantages & Disadvantages & Suitability for DestiEase \\
+\midrule
+SVM & Effective in high-dimensional spaces. Good generalization performance. & Requires tuning of hyperparameters. Computationally expensive. & Less suitable for large datasets due to tuning and compute cost. \\
+Decision Trees & Easy to interpret. Handles numerical and categorical data. & Can overfit and is not robust to noise. & Less stable than Random Forest. \\
+KNN & Simple and interpretable. No assumptions about data distribution. & Computationally expensive with large datasets. Sensitive to distance metric. & Inefficient for large-scale prediction tasks. \\
+Linear Regression & Simple baseline for continuous outputs. Easy to interpret. & Limited for complex nonlinear patterns. & Useful as a baseline for trend estimation. \\
+Random Forest & Robust to overfitting. Handles missing data well. Provides feature importance. & Requires more memory than simpler models. & Best suited for DestiEase due to accuracy, stability, and scalability. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Through a comprehensive evaluation, we found that Cosine Similarity and Random Forest outperformed the initially tested models for both city recommendations and predictions in DestiEase. Cosine Similarity proved to be the best choice for personalized city recommendations, as it effectively handles textual data, while Random Forest provided accurate and robust predictions, efficiently handling complex and high-dimensional data. In contrast, the initial models like K-Means Clustering, Hierarchical Clustering, SVM, Decision Trees, and KNN faced several challenges in scalability, interpretability, and handling high-dimensional data. Thus, by choosing Cosine Similarity and Random Forest, we ensured that DestiEase delivers accurate, scalable, and personalized results for users seeking city recommendations and predictions.
+
+\begin{thebibliography}{00}
+\bibitem{filieri2021}
+R. Filieri, E. D'Amico, A. Destefanis, E. Paolucci, and E. Raguseo, "Artificial intelligence (AI) for tourism: an European-based study on successful AI tourism start-ups," \emph{International Journal of Contemporary Hospitality Management}, vol. 33, no. 11, pp. 4099--4125, 2021.\vspace{5pt}
+
+\bibitem{ye2023}
+Y. Ye, Y. Xiao, Y. Zhou, S. Li, Y. Zang, and Y. Zhang, "Dynamic multi-graph neural network for traffic flow prediction incorporating traffic accidents," \emph{Expert Systems with Applications}, vol. 234, 121101, 2023.\vspace{5pt}
+
+\bibitem{huang2018}
+C. Huang, Q. Wang, D. Yang, and F. Xu, "Topic mining of tourist attractions based on a seasonal context aware LDA model," \emph{Intelligent Data Analysis}, vol. 22, no. 2, pp. 383--405, 2018.\vspace{5pt}
+
+\bibitem{kroesen2020}
+M. Kroesen and C. Chorus, "A new perspective on the role of attitudes in explaining travel behavior: A psychological network model," \emph{Transportation Research Part A: Policy and Practice}, vol. 133, pp. 82--94, 2020.\vspace{5pt}
+
+\bibitem{golshani2018}
+N. Golshani, R. Shabanpour, S. M. Mahmoudifard, S. Derrible, and A. Mohammadian, "Modeling travel mode and timing decisions: Comparison of artificial neural networks and copula-based joint model," \emph{Travel Behaviour and Society}, vol. 10, pp. 21--32, 2018.\vspace{5pt}
+
+\bibitem{lim2019}
+K. H. Lim, J. Chan, S. Karunasekera, and C. Leckie, "Tour recommendation and trip planning using location-based social media: a survey," \emph{Knowledge and Information Systems}, vol. 60, no. 3, pp. 1247--1275, 2019.\vspace{5pt}
+
+\bibitem{flamini2018}
+M. Flamini, M. Nigro, and D. Pacciarelli, "The value of real-time traffic information in urban freight distribution," \emph{Journal of Intelligent Transportation Systems: Technology, Planning, and Operations}, vol. 22, no. 1, pp. 26--39, 2018.\vspace{5pt}
+
+\bibitem{liu2020}
+W. Liu and W. Y. Szeto, "Learning and managing stochastic network traffic dynamics with an aggregate traffic representation," \emph{Transportation Research Part B: Methodological}, vol. 137, pp. 19--46, 2020.\vspace{5pt}
+
+\bibitem{martinez2018}
+C. Martínez-Costa, J. P. Viladecans, M. Mas-Machuca, and F. Marimon, "Behavioral profiles of consumers of online travel agencies," \emph{International Journal for Quality Research}, vol. 12, no. 3, pp. 703--722, 2018.\vspace{5pt}
+
+\bibitem{ahmad2023}
+K. Ahmad and B. K. Sharma, "Online Satisfaction and Hotel Booking Intentions: An Information System Success Model Perspective," \emph{Journal of Quality Assurance in Hospitality and Tourism}, 2023.\vspace{5pt}
+
+\bibitem{zong2019}
+F. Zong, Y. Tian, Y. He, J. Tang, and J. Lv, "Trip destination prediction based on multi-day GPS data," \emph{Physica A: Statistical Mechanics and its Applications}, vol. 515, pp. 258--269, 2019.\vspace{5pt}
+
+\bibitem{petelin2023}
+G. Petelin, R. Hribar, and G. Papa, "Models for forecasting the traffic flow within the city of Ljubljana," \emph{European Transport Research Review}, vol. 15, no. 1, art. no. 30, 2023.\vspace{5pt}
+
+\bibitem{fardous2019}
+J. Fardous and J. T. Du, "Tourists' social interactions on social media during a group trip planning," \emph{Proceedings of the Association for Information Science and Technology}, vol. 56, no. 1, pp. 642--644, 2019.\vspace{5pt}
+
+\bibitem{horstmannshoff2022}
+T. Horstmannshoff and J. F. Ehmke, "Traveler-oriented multi-criteria decision support for multimodal itineraries," \emph{Transportation Research Part C: Emerging Technologies}, vol. 141, art. no. 103741, 2022.\vspace{5pt}
+
+\bibitem{ahmad2018}
+W. Ahmad and J. Sun, "Modeling consumer distrust of online hotel reviews," \emph{International Journal of Hospitality Management}, vol. 71, pp. 77--90, 2018.\vspace{5pt}
+
+\bibitem{rathore2018}
+N. Rathore, P. K. Jain, and M. Parida, "A routing model for emergency vehicles using real-time traffic data," in \emph{Proceedings of the 2018 IEEE International Conference on Service Operations and Logistics}, pp. 175--179, 2018.\vspace{5pt}
+
+\bibitem{murni2020}
+R. Murni, R. Kosasih, A. Fahrurozi, T. Handhika, I. Sari, and D. P. Lestari, "Travel time estimation for destination in Bali using kNN-regression method with TensorFlow," \emph{IOP Conference Series: Materials Science and Engineering}, vol. 854, 012061, 2020.\vspace{5pt}
+
+\bibitem{chauhan2023}
+R. Chauhan, H. P. Semwal, J. B. Fernandes, V. N. Alone, and R. Maranan, "Website Design and Development Using Advanced Technology React-JS," in \emph{2023 3rd International Conference on Advancement in Electronics and Communication Engineering}, pp. 678--684, 2023.\vspace{5pt}
+
+\bibitem{cong2021}
+L. Cong, Q. Wang, G. Wall, and Y. Su, "Decision-making behavior and risk perception of Chinese female wildlife tourists," \emph{Sustainability}, vol. 13, no. 18, art. no. 10301, 2021.\vspace{5pt}
+
+\bibitem{boley2018}
+B. B. Boley, E. J. Jordan, C. Kline, and W. Knollenberg, "Social return and intent to travel," \emph{Tourism Management}, vol. 64, pp. 119--128, 2018.\vspace{5pt}
+
+\bibitem{xu2021}
+J. Xu, Z. Wang, Z. Chen, D. Lv, Y. Yu, C. Xu, and Z. Wang, "Itinerary-aware personalized deep matching at Fliggy," in \emph{The Web Conference 2021}, pp. 3234--3245, 2021.\vspace{5pt}
+
+\bibitem{valeri2023}
+M. Valeri, \emph{Tourism innovation in the digital era: Big data, AI and technological transformation}, 2023.\vspace{5pt}
+
+\bibitem{liu2019}
+Y. Liu, Y. Mei, M. Zhang, and Z. Zhang, "A predictive-reactive approach with genetic programming and cooperative coevolution for the uncertain capacitated arc routing problem," \emph{Evolutionary Computation}, vol. 28, no. 2, pp. 289--316, 2019.\vspace{5pt}
+
+\bibitem{fardous2021}
+J. Fardous, J. T. Du, P. Hansen, and K.-K. R. Choo, "Group trip planning and information seeking behaviours by mobile social media users: A study of tourists in Australia, Bangladesh, and China," \emph{Journal of Information Science}, vol. 47, no. 3, pp. 323--339, 2021.
+\vspace{5pt}
+
+\bibitem{semwal2023}
+R. Semwal, N. Tripathi, A. Rana, A. Chauhan, V. Bhutani, and K. Gupta, "Conceptual integration of AI for enhanced travel experience," in \emph{2023 10th IEEE Uttar Pradesh Section International Conference on Electrical, Electronics and Computer Engineering}, pp. 1044--1048, 2023.
+\end{thebibliography}
+
+\end{document}
